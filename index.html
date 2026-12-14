@@ -1,11 +1,383 @@
 <!DOCTYPE html>
-    <head>
-        <title>first work</title>
-        <body>
-            <h1>hi welcome</h1>
-            <p>i am aditya</p>
-            <em>this is my website </em>
-            <hr></hr>
-        </body>
-    </head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Equity Check</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f3f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #5038a8;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            text-align: left;
+        }
+
+        .profile {
+            display: grid;
+            grid-template-columns: 84px 1fr;
+            gap: 18px;
+            align-items: center;
+            padding: 18px;
+            margin-bottom: 20px;
+            border: 1px solid #e2ddec;
+            border-radius: 12px;
+            background: #faf9ff;
+        }
+
+        .avatar {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #6545c5;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .profile-name {
+            margin: 0 0 5px;
+        }
+
+        .profile-role {
+            margin: 0 0 8px;
+            color: #625b70;
+        }
+
+        .public-badge {
+            display: inline-block;
+            margin: 0;
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: #daf7e4;
+            color: #17733a;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .profile-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .secondary-button {
+            background: #eeeaf8;
+            color: #5038a8;
+        }
+
+        .profile-editor {
+            display: none;
+            margin: 12px 0 20px;
+            padding: 18px;
+            border: 1px solid #ddd7eb;
+            border-radius: 12px;
+        }
+
+        .profile-editor.open {
+            display: block;
+        }
+
+        .tag {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 18px;
+            padding: 12px;
+            background: #6545c5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 9px;
+            text-align: center;
+        }
+
+        th {
+            background: #6545c5;
+            color: white;
+        }
+
+        @media(max-width:600px) {
+            .container {
+                padding: 12px;
+            }
+
+            .topbar,
+            .profile-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .profile {
+                grid-template-columns: 64px 1fr;
+            }
+
+            .avatar {
+                width: 64px;
+                height: 64px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <h1>Teacher Equity Check</h1>
+            <div class="profile-actions">
+                <button type="button" class="secondary-button" id="editProfile">Edit public profile</button>
+                <button type="button" id="shareProfile">Share profile</button>
+            </div>
+        </div>
+
+        <section class="profile" aria-label="Public account profile">
+            <div class="avatar" id="avatar" aria-hidden="true">T</div>
+            <div>
+                <h2 class="profile-name" id="displayName">Teacher Account</h2>
+                <p class="profile-role" id="displayRole">Educator</p>
+                <p class="public-badge">Public account</p>
+            </div>
+        </section>
+
+        <section class="profile-editor" id="profileEditor" aria-label="Edit public profile">
+            <label for="profileName">Display name</label>
+            <input type="text" id="profileName" value="Teacher Account" maxlength="60">
+
+            <label for="profileRole">Role or subject</label>
+            <input type="text" id="profileRole" value="Educator" maxlength="80">
+
+            <div class="profile-actions">
+                <button type="button" class="secondary-button" id="cancelProfile">Cancel</button>
+                <button type="button" id="saveProfile">Save public profile</button>
+            </div>
+        </section>
+
+        <p class="tag">SIMULATED DATA - DEMO ONLY</p>
+        <p>Enter aggregate records to check learning opportunities across different grades and gender groups.</p>
+
+        <form id="equityForm">
+            <label for="measure">Measure</label>
+            <input type="text" id="measure" placeholder="Enter measure" required>
+
+            <label for="category">Category</label>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option>Participation</option>
+                <option>Access to resources</option>
+                <option>Learning opportunity</option>
+                <option>Inclusion and support</option>
+                <option>Other</option>
+            </select>
+
+            <label for="grade">Grade</label>
+            <select id="grade" required>
+                <option value="">Select grade</option>
+            </select>
+
+            <label for="gender">Gender Group</label>
+            <select id="gender" required>
+                <option value="">Select gender</option>
+                <option>Girls</option>
+                <option>Boys</option>
+                <option>Another / self-described group</option>
+                <option>Not recorded</option>
+            </select>
+
+            <label for="met">Number Meeting Measure</label>
+            <input type="number" id="met" min="0" placeholder="Enter number" required>
+
+            <label for="total">Total in Group</label>
+            <input type="number" id="total" min="1" placeholder="Enter total" required>
+
+            <label for="note">Short Note (Optional)</label>
+            <input type="text" id="note" placeholder="Enter note">
+
+            <button type="submit">Add Record</button>
+        </form>
+
+        <h2>Review Records</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Measure</th>
+                    <th>Grade</th>
+                    <th>Gender</th>
+                    <th>Count</th>
+                    <th>Rate</th>
+                </tr>
+            </thead>
+            <tbody id="records"></tbody>
+        </table>
+    </div>
+
+    <script>
+        const gradeSelect = document.getElementById("grade");
+        for (let grade = 1; grade <= 12; grade++) {
+            const option = document.createElement("option");
+            option.textContent = grade;
+            gradeSelect.appendChild(option);
+        }
+
+        const profileEditor = document.getElementById("profileEditor");
+        const profileName = document.getElementById("profileName");
+        const profileRole = document.getElementById("profileRole");
+        const displayName = document.getElementById("displayName");
+        const displayRole = document.getElementById("displayRole");
+        const avatar = document.getElementById("avatar");
+
+        function loadProfile() {
+            const savedName = localStorage.getItem("publicProfileName");
+            const savedRole = localStorage.getItem("publicProfileRole");
+
+            if (savedName) {
+                profileName.value = savedName;
+                displayName.textContent = savedName;
+                avatar.textContent = savedName.trim().charAt(0).toUpperCase() || "T";
+            }
+
+            if (savedRole) {
+                profileRole.value = savedRole;
+                displayRole.textContent = savedRole;
+            }
+        }
+
+        document.getElementById("editProfile").addEventListener("click", function() {
+            profileEditor.classList.add("open");
+            profileName.focus();
+        });
+
+        document.getElementById("cancelProfile").addEventListener("click", function() {
+            loadProfile();
+            profileEditor.classList.remove("open");
+        });
+
+        document.getElementById("saveProfile").addEventListener("click", function() {
+            const name = profileName.value.trim();
+            const role = profileRole.value.trim();
+
+            if (!name) {
+                alert("Please enter a display name.");
+                profileName.focus();
+                return;
+            }
+
+            localStorage.setItem("publicProfileName", name);
+            localStorage.setItem("publicProfileRole", role || "Educator");
+            loadProfile();
+            profileEditor.classList.remove("open");
+            alert("Public profile updated.");
+        });
+
+        document.getElementById("shareProfile").addEventListener("click", async function() {
+            const shareData = {
+                title: displayName.textContent,
+                text: `${displayName.textContent} - ${displayRole.textContent}`,
+                url: window.location.href
+            };
+
+            try {
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                } else if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(window.location.href);
+                    alert("Profile link copied to the clipboard.");
+                }
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    alert("Unable to share the profile.");
+                }
+            }
+        });
+
+        loadProfile();
+
+        document.getElementById("equityForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const measure = document.getElementById("measure").value.trim();
+            const grade = document.getElementById("grade").value;
+            const gender = document.getElementById("gender").value;
+            const met = Number(document.getElementById("met").value);
+            const total = Number(document.getElementById("total").value);
+
+            if (met < 0 || total <= 0 ||
+                !Number.isInteger(met) ||
+                !Number.isInteger(total) ||
+                met > total) {
+                alert("Please enter valid counts. Meeting count cannot exceed total.");
+                return;
+            }
+
+            const rate = (met / total) * 100;
+            const row = document.createElement("tr");
+
+            [measure, grade, gender, met + "/" + total, rate.toFixed(1) + "%"].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            document.getElementById("records").appendChild(row);
+            alert("Record added successfully!");
+            this.reset();
+        });
+    </script>
+</body>
 </html>
